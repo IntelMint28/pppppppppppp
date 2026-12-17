@@ -32,6 +32,12 @@ jobs:
             haxe compile.hxml
           fi
 
+      - name: Get Lime's submodules
+        run: |
+          cd "$(haxelib libpath lime)"
+          git submodule update --init --recursive
+          ls lib/hashlink/src/hl.h
+
       - name: Build lime.ndll
         run: haxelib run lime rebuild mac
 
